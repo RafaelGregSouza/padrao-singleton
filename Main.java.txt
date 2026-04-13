@@ -1,5 +1,25 @@
+class Configuracao {
+
+    private static Configuracao instancia;
+
+    private Configuracao() {}
+
+    public static Configuracao getInstancia() {
+        if (instancia == null) {
+            instancia = new Configuracao();
+        }
+        return instancia;
+    }
+}
+
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Projeto funcionando!");
+
+        Configuracao c1 = Configuracao.getInstancia();
+        Configuracao c2 = Configuracao.getInstancia();
+
+        if (c1 == c2) {
+            System.out.println("Singleton funcionando!");
+        }
     }
 }
